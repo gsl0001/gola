@@ -157,6 +157,20 @@ a.key.key-enter:hover { background: #fff; }
 .hero-copy { display: grid; gap: 26px; }
 @media (min-width: 861px) { .buy .key-lg .cap { white-space: nowrap; } }
 
+/* phones only (source.js unhides it): send the Store link to the PC */
+.sendpc { display: grid; gap: 12px; margin-top: 18px; padding: 16px; border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); color: var(--ink-dim); }
+.sendpc[hidden] { display: none; }
+.sendpc-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.final .sendpc { justify-items: center; margin-top: 0; }
+.final .sendpc-row { justify-content: center; }
+.sendpc .fine:empty { display: none; }
+.sendpc p b { color: var(--ink); }
+/* on a phone the way to the PC comes first, the Store page second */
+.phone .trigger { display: none; }
+.phone .buy .sendpc { order: -1; margin-top: 0; }
+.phone .final-in > .sendpc { order: 1; }
+.phone .final-in > .key, .phone .final-in > .price { order: 2; }
+
 /* the trigger: the mouse's forward button leads, Ctrl+Alt is the alternative */
 .trigger { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
 .mouse {
