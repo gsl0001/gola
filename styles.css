@@ -164,6 +164,12 @@ a.key.key-enter:hover { background: #fff; }
 .final .sendpc { justify-items: center; margin-top: 0; }
 .final .sendpc-row { justify-content: center; }
 .sendpc .fine:empty { display: none; }
+.sendpc p b { color: var(--ink); }
+/* on a phone the way to the PC comes first, the Store page second */
+.phone .trigger { display: none; }
+.phone .buy .sendpc { order: -1; margin-top: 0; }
+.phone .final-in > .sendpc { order: 1; }
+.phone .final-in > .key, .phone .final-in > .price { order: 2; }
 
 /* the trigger: the mouse's forward button leads, Ctrl+Alt is the alternative */
 .trigger { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }

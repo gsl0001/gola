@@ -58,6 +58,11 @@ const ua = navigator.userAgent;
 const isPhone = /Android|iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 
 if (isPhone) {
+  document.documentElement.classList.add('phone');
+  // "Try it free" promises an install a phone cannot do; the button only shows the listing.
+  document.querySelectorAll('[data-goatcounter-click="store-hero"] .cap, [data-goatcounter-click="store-get"] .cap')
+    .forEach(cap => { cap.firstChild.textContent = 'See Gola on the Microsoft Store '; });
+
   const emailLink = `${STORE}?cid=${withSource('phone-email')}`;
   const shareLink = `${STORE}?cid=${withSource('phone-share')}`;
   const subject = 'Gola for Windows: try it on my PC';
