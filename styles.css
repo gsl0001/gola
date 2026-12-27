@@ -157,19 +157,23 @@ a.key.key-enter:hover { background: #fff; }
 .hero-copy { display: grid; gap: 26px; }
 @media (min-width: 861px) { .buy .key-lg .cap { white-space: nowrap; } }
 
-/* phones only (source.js unhides it): send the Store link to the PC */
+/* phones only (the head script sets .phone): send the Store link to the PC */
 .sendpc { display: grid; gap: 12px; margin-top: 18px; padding: 16px; border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); color: var(--ink-dim); }
-.sendpc[hidden] { display: none; }
-.sendpc-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.final .sendpc { justify-items: center; margin-top: 0; }
-.final .sendpc-row { justify-content: center; }
+.phone-only, html:not(.phone) .sendpc { display: none; }
+.phone .phone-only { display: revert; }
+.phone a.phone-only { display: inline-flex; }
+.phone .pc-only { display: none; }
+.sendpc .key { width: 100%; }
 .sendpc .fine:empty { display: none; }
 .sendpc p b { color: var(--ink); }
-/* on a phone the way to the PC comes first, the Store page second */
-.phone .trigger { display: none; }
+/* no mouse or keyboard to try the trigger with */
+.phone .trigger, .phone #chord { display: none; }
+.phone .buy { justify-items: stretch; }
 .phone .buy .sendpc { order: -1; margin-top: 0; }
-.phone .final-in > .sendpc { order: 1; }
-.phone .final-in > .key, .phone .final-in > .price { order: 2; }
+.phone .final-in > .sendpc { order: 1; margin-top: 0; width: 100%; max-width: 26rem; }
+.phone .final-in > .price { order: 2; }
+.phone #send { scroll-margin-top: 90px; }
+.sendpc .fine a { display: inline-block; padding-block: 8px; margin-block: -8px; color: var(--ink); }
 
 /* the trigger: the mouse's forward button leads, Ctrl+Alt is the alternative */
 .trigger { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; }
@@ -313,6 +317,33 @@ a.key.key-enter:hover { background: #fff; }
   .legend-sheet { grid-template-columns: 1fr; }
   .key-lg .cap { font-size: 1rem; padding: 0.85em 1.2em; }
   .case { padding: 6px 6px 0; border-radius: 22px; }
+}
+/* A phone sees the wheel before it reads about it, and a page half as long. */
+@media (max-width: 860px) {
+  .phone .hero { padding-block: 26px 56px; }
+  .phone .hero-in { gap: 22px; }
+  .phone .hero h1 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
+  .phone .hero .case { order: 1; }
+  .phone .hero-copy { order: 2; gap: 20px; }
+  /* the footage's sides are empty: crop them so the wheel is bigger */
+  .phone .case { padding: 6px; }
+  .phone .case video { aspect-ratio: 3 / 2; border-radius: 16px; }
+  .phone .case figcaption { display: none; }
+  .phone section:not(.hero) { padding-block: 56px; }
+  .phone .stroke { margin-top: 26px; gap: 12px; }
+  .phone .stroke li { grid-template-columns: 6.2rem 1fr; gap: 14px; padding: 16px; align-items: center; }
+  .phone .stroke .key-md .cap { font-size: 1rem; min-width: 0; padding: 0.6em 0.4em; }
+  .phone .stroke .key { width: 100%; }
+  .phone .feat { gap: 20px; }
+  .phone .feat + .feat { margin-top: 52px; }
+  .phone .feat-copy { gap: 12px; }
+  .phone .split-head { gap: 14px; }
+  /* themes swipe sideways instead of stacking four rows deep */
+  .phone .colorways { display: flex; margin: 26px -16px 0; padding-inline: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .phone .colorways li { flex: 0 0 42%; scroll-snap-align: start; }
+  .phone .legend-sheet { grid-template-columns: 1fr; gap: 0; margin: 4px 0 0; }
+  .phone .legend-sheet div { padding: 14px 0; gap: 2px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0; background: none; }
+  .phone .faq { gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
