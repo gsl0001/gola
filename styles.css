@@ -169,9 +169,9 @@ a.key.key-enter:hover { background: #fff; }
 /* no mouse or keyboard to try the trigger with */
 .phone .trigger, .phone #chord { display: none; }
 .phone .buy { justify-items: stretch; }
-.phone .buy .sendpc { order: -1; margin-top: 0; }
-.phone .final-in > .sendpc { order: 1; margin-top: 0; width: 100%; max-width: 26rem; }
-.phone .final-in > .price { order: 2; }
+.phone .buy .sendpc { margin-top: 0; }
+.phone .final-in > .sendpc { order: 2; margin-top: 0; width: 100%; max-width: 26rem; }
+.phone .final-in > .price { order: 1; }
 .phone #send { scroll-margin-top: 90px; }
 .sendpc .fine a { display: inline-block; padding-block: 8px; margin-block: -8px; color: var(--ink); }
 
