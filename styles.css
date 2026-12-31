@@ -158,7 +158,7 @@ a.key.key-enter:hover { background: #fff; }
 @media (min-width: 861px) { .buy .key-lg .cap { white-space: nowrap; } }
 
 /* phones only (the head script sets .phone): send the Store link to the PC */
-.sendpc { display: grid; gap: 12px; margin-top: 18px; padding: 16px; border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); color: var(--ink-dim); }
+.sendpc { display: grid; gap: 14px; color: var(--ink-dim); }
 .phone-only, html:not(.phone) .sendpc { display: none; }
 .phone .phone-only { display: revert; }
 .phone a.phone-only { display: inline-flex; }
@@ -166,18 +166,17 @@ a.key.key-enter:hover { background: #fff; }
 .sendpc .key { width: 100%; }
 .send2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .send2 .cap { font-size: 1rem; white-space: nowrap; padding: 0.95em 0.4em; }
-.onstore { display: inline-flex; align-items: center; gap: 0.5em; color: var(--ink); font-size: 1.12rem; text-decoration: none; padding-block: 6px; justify-self: start; }
-.final .onstore { justify-self: center; }
-.onstore svg { width: 1.35em; height: 1.35em; fill: none; stroke: var(--blush); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.onstore b { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.onstore { color: var(--ink); font-weight: 650; text-underline-offset: 0.2em; text-decoration-thickness: 1px; display: inline-block; padding-block: 10px; margin-block: -10px; }
 
-/* the feature list opens half shown: the fourth row fades out under the button */
+/* the feature list opens with three rows */
 .flist ul { list-style: none; margin: 0; padding: 0; }
 .flist li { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .flist li a { display: flex; align-items: center; justify-content: space-between; min-height: 46px; color: var(--ink); text-decoration: none; }
 .flist li a::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid var(--blush); border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); flex: none; }
-.flist:not(.is-open) ul { max-height: 176px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-.flist-more { appearance: none; background: none; border: 0; padding: 10px 0; min-height: 44px; font: 650 1rem/1 var(--font); color: var(--blush); cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em; }
+.flist:not(.is-open) li:nth-child(n+4) { display: none; }
+.flist-more { appearance: none; background: none; border: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0; font: 650 1rem/1 var(--font); color: var(--blush); cursor: pointer; }
+.flist-more::after { content: ""; width: 7px; height: 7px; margin: -4px 4px 0 0; border: solid; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+.is-open .flist-more::after { margin-top: 4px; transform: rotate(225deg); }
 .sendpc .fine:empty { display: none; }
 .sendpc p b { color: var(--ink); }
 /* no mouse or keyboard to try the trigger with */
@@ -335,16 +334,18 @@ a.key.key-enter:hover { background: #fff; }
   .key-lg .cap { font-size: 1rem; padding: 0.85em 1.2em; }
   .case { padding: 6px 6px 0; border-radius: 22px; }
 }
-/* A phone sees the wheel before it reads about it, and a page half as long. */
+/* Phones and tablets: one column. The picture, the list, the price, two buttons. */
+.phone .hero { padding-block: 26px 56px; }
+.phone .hero-in { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 600px; margin-inline: auto; }
+.phone .hero h1 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
+.phone .hero .case { order: 1; padding: 6px; }
+.phone .hero .case img { border-radius: 16px; }
+.phone .case figcaption { display: none; }
+.phone .hero-copy { order: 2; gap: 28px; }
+.phone .hero .buy { gap: 6px; }
+.phone .send2 { margin-top: 6px; }
+.phone .onmac { text-align: center; }
 @media (max-width: 860px) {
-  .phone .hero { padding-block: 26px 56px; }
-  .phone .hero-in { gap: 22px; }
-  .phone .hero h1 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
-  .phone .hero .case { order: 1; }
-  .phone .hero-copy { order: 2; gap: 20px; }
-  .phone .case { padding: 6px; }
-  .phone .case img { border-radius: 16px; }
-  .phone .case figcaption { display: none; }
   .phone section:not(.hero) { padding-block: 56px; }
   .phone .stroke { margin-top: 26px; gap: 12px; }
   .phone .stroke li { grid-template-columns: 6.2rem 1fr; gap: 14px; padding: 16px; align-items: center; }
