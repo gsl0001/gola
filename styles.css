@@ -164,6 +164,20 @@ a.key.key-enter:hover { background: #fff; }
 .phone a.phone-only { display: inline-flex; }
 .phone .pc-only { display: none; }
 .sendpc .key { width: 100%; }
+.send2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.send2 .cap { font-size: 1rem; white-space: nowrap; padding: 0.95em 0.4em; }
+.onstore { display: inline-flex; align-items: center; gap: 0.5em; color: var(--ink); font-size: 1.12rem; text-decoration: none; padding-block: 6px; justify-self: start; }
+.final .onstore { justify-self: center; }
+.onstore svg { width: 1.35em; height: 1.35em; fill: none; stroke: var(--blush); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.onstore b { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+/* the feature list opens half shown: the fourth row fades out under the button */
+.flist ul { list-style: none; margin: 0; padding: 0; }
+.flist li { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.flist li a { display: flex; align-items: center; justify-content: space-between; min-height: 46px; color: var(--ink); text-decoration: none; }
+.flist li a::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid var(--blush); border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); flex: none; }
+.flist:not(.is-open) ul { max-height: 176px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.flist-more { appearance: none; background: none; border: 0; padding: 10px 0; min-height: 44px; font: 650 1rem/1 var(--font); color: var(--blush); cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em; }
 .sendpc .fine:empty { display: none; }
 .sendpc p b { color: var(--ink); }
 /* no mouse or keyboard to try the trigger with */
@@ -209,8 +223,11 @@ a.key.key-enter:hover { background: #fff; }
   backdrop-filter: blur(20px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 50px 90px -40px rgba(0, 0, 0, 0.8);
 }
-.case video { border-radius: 20px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #070A1C; }
+.case img { display: block; border-radius: 20px; width: 100%; height: auto; background: #171129; }
 .case figcaption { padding: 12px 8px 14px; font-size: 0.86rem; color: var(--ink-dim); }
+
+.nb { white-space: nowrap; }
+.ptr { width: 0.5em; height: 0.62em; margin-left: 0.1em; vertical-align: -0.1em; fill: #fff; stroke: var(--ground); stroke-width: 1.2; stroke-linejoin: round; transform: rotate(-6deg); }
 
 /* ── Hold / Flick / Release ───────────────────────────────────────── */
 .stroke { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -325,9 +342,8 @@ a.key.key-enter:hover { background: #fff; }
   .phone .hero h1 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
   .phone .hero .case { order: 1; }
   .phone .hero-copy { order: 2; gap: 20px; }
-  /* the footage's sides are empty: crop them so the wheel is bigger */
   .phone .case { padding: 6px; }
-  .phone .case video { aspect-ratio: 3 / 2; border-radius: 16px; }
+  .phone .case img { border-radius: 16px; }
   .phone .case figcaption { display: none; }
   .phone section:not(.hero) { padding-block: 56px; }
   .phone .stroke { margin-top: 26px; gap: 12px; }

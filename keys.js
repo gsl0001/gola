@@ -82,3 +82,16 @@ if (stroke && 'IntersectionObserver' in window) {
   }, { threshold: 0.6 });
   io.observe(stroke);
 }
+
+// Phones: the feature list opens half shown.
+const flist = document.querySelector('[data-flist]');
+if (flist) {
+  const more = flist.querySelector('.flist-more');
+  const open = on => {
+    flist.classList.toggle('is-open', on);
+    more.setAttribute('aria-expanded', on);
+    more.textContent = on ? 'Show less' : 'Show full list';
+  };
+  more.addEventListener('click', () => open(!flist.classList.contains('is-open')));
+  flist.querySelector('ul').addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) open(true); });
+}
