@@ -214,7 +214,7 @@ a.key.key-enter:hover { background: #fff; }
 
 /* footage sits on a glass slab */
 .case {
-  border-radius: 28px; padding: 10px 10px 0;
+  border-radius: 28px; padding: 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(20px);
@@ -226,7 +226,6 @@ a.key.key-enter:hover { background: #fff; }
 .loop-btn .i-play, .loop-btn.is-paused .i-pause { display: none; }
 .loop-btn.is-paused .i-play { display: inline; fill: currentColor; stroke-width: 1.5; }
 .case img { display: block; border-radius: 20px; width: 100%; height: auto; background: #171129; }
-.case figcaption { padding: 12px 8px 14px; font-size: 0.86rem; color: var(--ink-dim); }
 
 .nb { white-space: nowrap; }
 .ptr { width: 0.5em; height: 0.62em; margin-left: 0.1em; vertical-align: -0.1em; fill: #fff; stroke: var(--ground); stroke-width: 1.2; stroke-linejoin: round; transform: rotate(-6deg); }
@@ -337,7 +336,7 @@ a.key.key-enter:hover { background: #fff; }
   .colorways { grid-template-columns: repeat(2, 1fr); }
   .legend-sheet { grid-template-columns: 1fr; }
   .key-lg .cap { font-size: 1rem; padding: 0.85em 1.2em; }
-  .case { padding: 6px 6px 0; border-radius: 22px; }
+  .case { padding: 6px; border-radius: 22px; }
 }
 /* Phones and tablets: one column. The picture, the list, the price, two buttons. */
 .phone .hero { padding-block: 26px 56px; }
@@ -345,7 +344,6 @@ a.key.key-enter:hover { background: #fff; }
 .phone .hero h1 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
 .phone .hero .case { order: 1; padding: 6px; }
 .phone .hero .case img { border-radius: 16px; }
-.phone .case figcaption { display: none; }
 .phone .hero-copy { order: 2; gap: 28px; }
 .phone .hero .buy { gap: 6px; }
 .phone .send2 { margin-top: 6px; }
