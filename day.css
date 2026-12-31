@@ -82,7 +82,6 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: clamp(22px, 2.4vw, 34px) clamp(32px, 4.5vw, 64px); align-items: center; }
 .hero h1 { grid-column: 1 / -1; }
 .hero-copy { display: grid; gap: 26px; }
-.lede { font-size: 1.3rem; line-height: 1.45; }
 .buy { display: grid; gap: 14px; justify-items: start; }
 .price { color: var(--dim); }
 .price b { color: var(--ink); font-weight: 700; }
@@ -102,7 +101,7 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .note:empty { display: none; }
 .note { font-size: 0.97rem; overflow-wrap: anywhere; }
 
-/* the feature list opens with three rows */
+/* the feature list: all of it on a PC, three rows to start with on a phone */
 .flist { background: var(--card); border-radius: var(--r-md); padding-inline: 18px; }
 .flist ul { list-style: none; margin: 0; padding: 0; }
 .flist li { border-bottom: 1px solid var(--line); }
@@ -111,7 +110,9 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .flist a::after, .flist-more::after, .fold summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 12px 4px; border: solid var(--dim); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .flist-more::after, .fold summary::after { margin-top: -5px; transform: rotate(135deg); }
 .is-open .flist-more::after, .fold[open] summary::after { margin-top: 5px; transform: rotate(-45deg); }
-.flist:not(.is-open) li:nth-child(n+4) { display: none; }
+.phone .flist:not(.is-open) li:nth-child(n+4) { display: none; }
+html:not(.phone) .flist li:last-child { border-bottom: 0; }
+.tag { display: inline-block; margin-left: 4px; padding: 3px 8px; border-radius: 8px; background: #DCE8EB; color: var(--ink); font-size: 0.82rem; font-weight: 650; letter-spacing: 0; line-height: 1.2; vertical-align: 0.1em; }
 
 /* ── The wheel you can hold ────────────────────────────────────────── */
 .try { padding-top: clamp(24px, 3vw, 40px); }
@@ -151,6 +152,8 @@ html:not(.phone) .stage { cursor: default; }
 .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .tile div { display: grid; gap: 8px; padding: 26px 30px 32px; }
 .tile p { color: var(--dim); max-width: 34em; }
+.beta { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; column-gap: 28px; }
+.tile.beta div { align-content: start; padding-top: 28px; }
 .dot { display: inline-block; width: 9px; height: 9px; margin: 0 5px 0 1px; border-radius: 50%; background: #23A56B; vertical-align: 0.06em; }
 
 /* ── Themes ────────────────────────────────────────────────────────── */
@@ -208,6 +211,7 @@ html:not(.phone) .stage { cursor: default; }
 }
 @media (max-width: 760px) {
   .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile.beta div + div { padding-top: 0; }
   .topnav { display: none; }
   .topbar .btn { margin-left: auto; }
   .stage { height: 480px; }
@@ -220,6 +224,7 @@ html:not(.phone) .stage { cursor: default; }
 .phone .topbar .btn { margin-left: auto; min-height: 44px; padding-inline: 16px; font-size: 1rem; border-radius: 14px; }
 .phone .topnav { display: none; }
 .phone a.phone-only { display: inline-flex; }
+.phone .flist-more { display: flex; }
 .phone section { padding-block: 36px; }
 .phone .hero { padding-block: 10px 28px; }
 .phone .hero-in, .phone .themes-in, .phone .plain-in, .phone .tiles { grid-template-columns: minmax(0, 1fr); }
@@ -235,7 +240,8 @@ html:not(.phone) .stage { cursor: default; }
 .phone .wheel { --w: min(424px, 100vw - 14px); width: var(--w); height: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); }
 .phone .say { top: 12px; }
 .phone .tiles { gap: 18px; }
-.phone .tile div { padding: 18px 20px 22px; gap: 6px; }
+.phone .tile div, .phone .tile.beta div { padding: 18px 20px 22px; gap: 6px; }
+.phone .tile.beta div + div { padding-top: 0; }
 .phone .themes-in { gap: 18px; }
 .phone .themes-in .head { display: contents; }
 .phone .themes-in .side { display: contents; }

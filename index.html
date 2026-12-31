@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-  <link rel="stylesheet" href="day.css?v=3">
+  <link rel="stylesheet" href="day.css?v=4">
   <!-- before the first paint, so a phone never flashes the PC layout -->
   <script>if (/Android|iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('phone');</script>
 
@@ -70,7 +70,6 @@
       </figure>
 
       <div class="hero-copy">
-        <p class="lede pc-only">Hold the side button of your mouse, or Ctrl+Alt. Flick to an app or one of its windows, and let go.</p>
         <div class="buy">
           <a class="btn btn-go btn-big pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-hero" data-goatcounter-click="store-hero">Try Gola free</a>
           <p class="price"><b>7 days free</b>, then US$6.99 once. No subscription.</p>
@@ -84,16 +83,16 @@
             <p class="note" data-send-say aria-live="polite"></p>
           </div>
         </div>
-        <div class="flist phone-only" data-flist>
+        <div class="flist" data-flist>
           <ul id="flist" aria-label="Features">
-            <li><a href="#f-switch">Jump to any open window</a></li>
-            <li><a href="#f-music">Control your music</a></li>
-            <li><a href="#f-tools">Dictate into any app</a></li>
-            <li><a href="#f-system">Wi-Fi, sound, power, phone files</a></li>
-            <li><a href="#themes">Nine themes</a></li>
-            <li><a href="#privacy">No account, no telemetry</a></li>
+            <li><a href="#f-switch">Launch and switch windows</a></li>
+            <li><a href="#f-music">Media controls in the center</a></li>
+            <li><a href="#f-system">Change PC settings</a></li>
+            <li><a href="#f-tools">11 tools</a></li>
+            <li><a href="#themes">9 themes</a></li>
+            <li><a href="#f-beta"><span>Shelf and voice to text <span class="tag">Beta</span></span></a></li>
           </ul>
-          <button class="flist-more" type="button" aria-expanded="false" aria-controls="flist" data-goatcounter-click="features-open">Show full list</button>
+          <button class="flist-more phone-only" type="button" aria-expanded="false" aria-controls="flist" data-goatcounter-click="features-open">Show full list</button>
         </div>
       </div>
     </div>
@@ -135,29 +134,39 @@
         <article class="tile" id="f-switch">
           <img src="assets/day/switch-windows.webp" width="1200" height="900" loading="lazy" alt="The wheel with File Explorer chosen and its four open windows fanned out around it">
           <div>
-            <h3>Jump to any open window</h3>
+            <h3>Launch and switch windows</h3>
             <p>Point at an app and its windows fan out. A <span class="dot" aria-hidden="true"></span>green dot shows what is running.</p>
           </div>
         </article>
         <article class="tile" id="f-music">
           <img src="assets/day/music.webp" width="1200" height="900" loading="lazy" alt="The middle of the wheel showing the song that is playing, with pause and skip buttons and a volume ring">
           <div>
-            <h3>Control your music</h3>
+            <h3>Media controls in the center</h3>
             <p>Play, skip and change the volume, in Spotify or a browser.</p>
-          </div>
-        </article>
-        <article class="tile" id="f-tools">
-          <img src="assets/day/tools.webp" width="1200" height="900" loading="lazy" alt="The Tools section fanned out: settings, caffeine, timer, clipboard, quick note and screenshot">
-          <div>
-            <h3>Small tools, one move away</h3>
-            <p>Timer, notes, clipboard, screenshots and more. Dictation types into any app, and no audio leaves your PC.</p>
           </div>
         </article>
         <article class="tile" id="f-system">
           <img src="assets/day/system.webp" width="1200" height="900" loading="lazy" alt="The System section in the orange Horizon theme: settings, lock, power, display, sound, Bluetooth and Wi-Fi">
           <div>
-            <h3>PC controls and phone files</h3>
-            <p>Wi-Fi, Bluetooth, sound and power are on the wheel. Files from your phone arrive through your own Telegram bot.</p>
+            <h3>Change PC settings</h3>
+            <p>Wi-Fi, Bluetooth, sound, display and power are on the wheel.</p>
+          </div>
+        </article>
+        <article class="tile" id="f-tools">
+          <img src="assets/day/tools.webp" width="1200" height="900" loading="lazy" alt="The Tools section fanned out: settings, caffeine, timer, clipboard, quick note and screenshot">
+          <div>
+            <h3>11 tools</h3>
+            <p>Search, timer, notes, clipboard, calculator, screenshots and more.</p>
+          </div>
+        </article>
+        <article class="tile beta" id="f-beta">
+          <div>
+            <h3>Shelf <span class="tag">Beta</span></h3>
+            <p>Keeps the files you send from your phone, through your own Telegram bot.</p>
+          </div>
+          <div>
+            <h3>Voice to text <span class="tag">Beta</span></h3>
+            <p>Speak and it types into any app. No audio leaves your PC.</p>
           </div>
         </article>
       </div>
@@ -169,8 +178,8 @@
       <div class="look"><img data-look src="assets/day/themes/liquid.webp" width="960" height="960" loading="lazy" alt="Gola's wheel in the Liquid theme"></div>
       <div class="side">
         <div class="head">
-          <h2 id="themes-h">Nine themes</h2>
-          <p class="sub">Pick one to see it. All nine are in the free trial.</p>
+          <h2 id="themes-h">9 themes</h2>
+          <p class="sub">Pick one to see it. All 9 are in the free trial.</p>
         </div>
         <div class="picks" role="group" aria-label="Themes">
             <button class="pick" type="button" data-theme="liquid" aria-pressed="true"><img src="assets/day/themes/liquid-s.webp" width="132" height="132" loading="lazy" alt="">Liquid</button>
