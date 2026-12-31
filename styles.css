@@ -349,7 +349,6 @@ a.key.key-enter:hover { background: #fff; }
 .phone .hero-copy { order: 2; gap: 28px; }
 .phone .hero .buy { gap: 6px; }
 .phone .send2 { margin-top: 6px; }
-.phone .onmac { text-align: center; }
 .phone section:not(.hero) { padding-block: 56px; }
 .phone .feat { gap: 20px; }
 .phone .feat + .feat { margin-top: 52px; }
