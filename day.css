@@ -83,6 +83,10 @@ section { padding-block: clamp(52px, 6vw, 88px); }
 .hero h1 { grid-column: 1 / -1; }
 .hero-copy { display: grid; gap: 26px; }
 .buy { display: grid; gap: 14px; justify-items: start; }
+/* the PC hero: button as wide as the feature list, its two lines centred close under it */
+.hero-copy .buy { justify-items: stretch; gap: 4px; text-align: center; }
+.hero-copy .buy .btn-big { margin-bottom: 10px; }
+.phone .hero-copy .buy { gap: 8px; text-align: left; }
 .price { color: var(--dim); }
 .price b { color: var(--ink); font-weight: 700; }
 
