@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gola — your whole desktop, under your cursor</title>
   <meta name="description" content="Hold a key chord or a mouse button and a wheel opens right where you are pointing. Point at an app, its open windows fan out, release on the one you meant. For Windows 10 and 11.">
-  <meta name="theme-color" content="#120E22">
+  <meta name="theme-color" content="#F1F5F6">
   <link rel="canonical" href="https://gsl0001.github.io/gola/">
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="styles.css?v=211">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="day.css?v=3">
   <!-- before the first paint, so a phone never flashes the PC layout -->
   <script>if (/Android|iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('phone');</script>
 
@@ -23,15 +23,6 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<!--
-THESIS: the whole desktop under your thumb. Lead with the mouse forward button, Ctrl+Alt second, real desk footage beside it.
-OWN-WORLD: Dark Aurora (user pick 2026-10-11, from Pinterest-sourced options): aubergine night #120E22, pink/sky/mint aurora light pooled behind each section, frosted glass panels, one pale Store pill; Archivo + Instrument Serif italic accents.
-STORY: see the wheel working, learn the thumb gesture, see what it reaches, trust it (privacy, price), get it from the Store.
-FIRST VIEWPORT: two-line headline across; left: lede, mouse with lit forward button, "or" Ctrl+Alt, Store pill + price; right: footage on a glass slab.
-FORM: user-directed theme ("D, but darker"), replacing Keycap Set (seed 8dfe7fc5).
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
--->
-
 <a class="skip-link" href="#main">Skip to content</a>
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -41,9 +32,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </linearGradient>
     <symbol id="mark" viewBox="0 0 32 32">
       <path d="M25.98 10.24 A11.52 11.52 0 1 1 16.00 4.48" fill="none" stroke="url(#ring)" stroke-width="7" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="ret" viewBox="0 0 24 24">
-      <path d="M19 5v6.5a2.5 2.5 0 0 1-2.5 2.5H6m0 0 4-4m-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </defs>
 </svg>
@@ -55,294 +43,212 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       Gola
     </a>
     <nav class="topnav" aria-label="Sections">
-      <a href="#reach">What it reaches</a>
-      <a href="#chord">Triggers</a>
+      <a href="#try">Try it here</a>
+      <a href="#reach">Features</a>
+      <a href="#themes">Themes</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="key key-enter key-sm phone-only" href="#send" data-goatcounter-click="phone-top"><span class="cap">Send to my PC</span></a>
-    <a class="key key-enter key-sm pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-top" data-goatcounter-click="store-top"><span class="cap">Try it free</span></a>
+    <a class="btn btn-go phone-only" href="#send" data-goatcounter-click="phone-top">Send to my PC</a>
+    <a class="btn btn-go pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-top" data-goatcounter-click="store-top">Try it free</a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero field-mod" id="top">
+  <section class="hero" id="top">
     <div class="shell hero-in">
-      <h1>Your whole desktop,<br class="br-wide"> <i>under your <span class="nb">cursor.<svg class="ptr" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v21l5-4.7 3.3 7.6 4-1.7-3.3-7.5H19z"/></svg></span></i></h1>
+      <h1>Your whole desktop, under your <span class="nb">cursor.<svg class="ptr" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v21l5-4.7 3.3 7.6 4-1.7-3.3-7.5H19z"/></svg></span></h1>
       <p class="what phone-only">A wheel of your apps, for Windows.</p>
+
+      <figure class="loop" data-loop="assets/day/loop.webp" data-still="assets/day/loop-still.webp">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/day/loop-still.webp">
+          <img src="assets/day/loop.webp" width="900" height="730" fetchpriority="high"
+               alt="Hold the mouse's side button and the wheel opens over a budget sheet. Flick to the browser and its two open windows fan out. Release on Lisbon, and that window comes to the front.">
+        </picture>
+        <button class="loop-btn" type="button" aria-label="Pause the animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+      </figure>
+
       <div class="hero-copy">
-        <p class="lede pc-only">
-          Hold the button on the side of your mouse, or Ctrl+Alt. Point at an app, let go on the
-          window you want. Windows&nbsp;10 and&nbsp;11.
-        </p>
-
-        <div class="trigger" data-chord>
-          <button class="mouse" type="button" data-key="Forward" aria-pressed="false" aria-label="Forward mouse button: press and hold">
-            <svg viewBox="14 0 120 220" width="120" height="220" aria-hidden="true">
-              <defs>
-                <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FFB3D4"/><stop offset="100%" stop-color="#9FD0FF"/>
-                </linearGradient>
-              </defs>
-              <path class="m-body" d="M38 70 C38 30 56 8 80 8 C104 8 122 30 122 70 L122 150 C122 190 104 212 80 212 C56 212 38 190 38 150 Z"/>
-              <path class="m-line" d="M80 9 V78 M39 78 H121" stroke-width="1.5" fill="none"/>
-              <rect class="m-wheel" x="74" y="28" width="12" height="28" rx="6"/>
-              <rect class="m-fwd" x="26" y="92" width="20" height="30" rx="7"/>
-              <rect class="m-back" x="26" y="128" width="20" height="30" rx="7"/>
-            </svg>
-            <span class="mouse-label"><b>Forward</b> thumb button</span>
-          </button>
-          <div class="alt-chord">
-            <span class="or">or</span>
-            <span class="pair">
-              <button class="key key-md" type="button" data-key="Control" aria-pressed="false"><span class="cap"><span class="legend">Ctrl</span></span></button>
-              <span class="plus" aria-hidden="true">+</span>
-              <button class="key key-md" type="button" data-key="Alt" aria-pressed="false"><span class="cap"><span class="legend">Alt</span></span></button>
-            </span>
-          </div>
-          <p class="chord-say" aria-live="polite" data-say>Try it now.</p>
-        </div>
-
+        <p class="lede pc-only">Hold the side button of your mouse, or Ctrl+Alt. Flick to an app or one of its windows, and let go.</p>
         <div class="buy">
-          <a class="key key-enter key-lg pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-hero" data-goatcounter-click="store-hero">
-            <span class="cap">Try Gola free on the Microsoft Store <svg width="22" height="22" aria-hidden="true"><use href="#ret"/></svg></span>
-          </a>
+          <a class="btn btn-go btn-big pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-hero" data-goatcounter-click="store-hero">Try Gola free</a>
           <p class="price"><b>7 days free</b>, then US$6.99 once. No subscription.</p>
+          <p class="price pc-only">On the Microsoft Store, for Windows&nbsp;10 and&nbsp;11.</p>
           <div class="sendpc" data-sendpc id="send">
             <p>On the <a class="onstore" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-phone-hero" data-goatcounter-click="store-phone-hero">Microsoft Store</a>. Send yourself the link:</p>
             <div class="send2">
-              <a class="key key-md" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (hero)"><span class="cap"><span class="legend">Email me the link</span></span></a>
-              <button class="key key-enter key-md" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (hero)"><span class="cap">Send to my PC</span></button>
+              <a class="btn btn-plain" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (hero)">Email me the link</a>
+              <button class="btn btn-go" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (hero)">Send to my PC</button>
             </div>
-            <p class="fine" data-send-say aria-live="polite"></p>
+            <p class="note" data-send-say aria-live="polite"></p>
           </div>
         </div>
-
         <div class="flist phone-only" data-flist>
           <ul id="flist" aria-label="Features">
             <li><a href="#f-switch">Jump to any open window</a></li>
             <li><a href="#f-music">Control your music</a></li>
             <li><a href="#f-tools">Dictate into any app</a></li>
             <li><a href="#f-system">Wi-Fi, sound, power, phone files</a></li>
-            <li><a href="#themes">Eight themes</a></li>
+            <li><a href="#themes">Nine themes</a></li>
             <li><a href="#privacy">No account, no telemetry</a></li>
           </ul>
           <button class="flist-more" type="button" aria-expanded="false" aria-controls="flist" data-goatcounter-click="features-open">Show full list</button>
         </div>
       </div>
-
-      <figure class="case" data-loop="assets/v113/switch.webp?v=2" data-still="assets/v113/switch-still.webp?v=2">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/v113/switch-still.webp?v=2">
-          <img src="assets/v113/switch.webp?v=2" width="900" height="730" fetchpriority="high"
-               alt="Hold the mouse's side button and the wheel opens over a budget sheet. Flick to the browser and its two open windows fan out. Release on Lisbon, and that window comes to the front.">
-        </picture>
-        <button class="loop-btn" type="button" aria-label="Pause the animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
-      </figure>
     </div>
   </section>
 
-  <section class="field-alpha pc-only" id="how" aria-labelledby="how-h">
+  <section class="try" id="try" aria-labelledby="try-h">
     <div class="shell">
-      <h2 id="how-h">Held, <i>not clicked.</i></h2>
-      <ol class="stroke" data-stroke>
-        <li>
-          <span class="key key-md"><span class="cap"><span class="legend">Hold</span></span></span>
-          <p>The wheel opens where you are pointing.</p>
-        </li>
-        <li>
-          <span class="key key-md"><span class="cap"><span class="legend">Flick</span></span></span>
-          <p>Move toward an app to see its open windows.</p>
-        </li>
-        <li>
-          <span class="key key-md"><span class="cap"><span class="legend">Release</span></span></span>
-          <p>Let go on the one you want. You are in it.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="field-mod" id="reach" aria-label="What the wheel reaches">
-    <div class="shell">
-
-      <article class="feat" id="f-switch">
-        <div class="feat-copy">
-          <h2>It switches. It doesn't relaunch.</h2>
-          <p>Gola takes you back to the window you already have open. A <span class="dot" aria-hidden="true"></span>green dot shows what is running.</p>
-        </div>
-        <picture>
-          <source media="(max-width: 860px)" srcset="assets/v113/fan-phone.webp" width="800" height="812">
-          <img class="shot" src="assets/v107/fan.webp" width="1200" height="900" loading="lazy"
-             alt="The Liquid wheel with File Explorer's open window fanned out beside a New window button">
-        </picture>
-      </article>
-
-      <article class="feat feat-flip" id="f-music">
-        <div class="feat-copy">
-          <h2>Your music, in the middle.</h2>
-          <p>Play, skip and change the volume for whatever is playing, in Spotify or a browser.</p>
-        </div>
-        <picture>
-          <source media="(max-width: 860px)" srcset="assets/v113/media-phone.webp" width="800" height="782">
-          <img class="shot" src="assets/v107/media.webp" width="1200" height="900" loading="lazy"
-             alt="The wheel's centre showing the playing track with play controls and a volume ring">
-        </picture>
-      </article>
-
-      <article class="feat" id="f-tools">
-        <div class="feat-copy">
-          <h2>Small tools, one move away.</h2>
-          <p class="pc-only">They open over what you are doing. Esc closes them.</p>
-          <p class="phone-only">Timer, notes, clipboard, screenshot and more.</p>
-          <ul class="novelties pc-only" aria-label="Built-in tools">
-            <li><span class="key key-sm"><span class="cap">Timer</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Calculator</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Clipboard</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Quick note</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Screenshot</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Magnifier</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Colour</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Caffeine</span></span></li>
-            <li><span class="key key-sm"><span class="cap">Focus dim</span></span></li>
-            <li><span class="key key-sm"><span class="cap">App search</span></span></li>
-            <li><span class="key key-sm key-lit"><span class="cap">Dictate</span></span></li>
-          </ul>
-          <p class="fine">Dictation types into any app. No audio leaves your PC.</p>
-        </div>
-        <picture>
-          <source media="(max-width: 860px)" srcset="assets/v113/tools-phone.webp" width="800" height="624">
-          <img class="shot" src="assets/v107/tools.webp" width="1200" height="900" loading="lazy"
-             alt="Gola's timer, calculator, app search, clipboard history, magnifier and dictation popovers floating over the desktop">
-        </picture>
-      </article>
-
-      <article class="feat feat-flip" id="f-system">
-        <div class="feat-copy">
-          <h2>PC controls and phone files.</h2>
-          <p>Wi-Fi, Bluetooth, sound and power are on the wheel too. Send a file from your phone through your own Telegram bot and it lands on your PC.</p>
-        </div>
-        <picture>
-          <source media="(max-width: 860px)" srcset="assets/v113/system-phone.webp" width="800" height="848">
-          <img class="shot" src="assets/v107/system.webp" width="1200" height="900" loading="lazy"
-             alt="The System section fanned out: settings, lock, power, display, sound, Bluetooth and Wi-Fi">
-        </picture>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="field-alpha" id="chord" aria-labelledby="chord-h">
-    <div class="shell chord-in">
-      <div>
-        <h2 id="chord-h">Your button, or your keys.</h2>
-        <p class="lede">Pick a mouse button, or any mix of Ctrl, Alt, Shift and Win.</p>
-        <p class="chord-out" aria-live="polite" data-chord-out>Hold Forward</p>
+      <div class="head">
+        <h2 id="try-h">Try the wheel here.</h2>
+        <p class="sub pc-only">Press and hold the picture, move to an icon, and let go. Your mouse's side button and Ctrl+Alt work here too.</p>
+        <p class="sub phone-only">Hold the circle, slide to an icon, and let go.</p>
       </div>
-      <div class="board" data-board>
-        <div class="board-row" role="group" aria-label="Mouse buttons">
-          <button class="key key-md" type="button" data-mouse="Forward" aria-pressed="true"><span class="cap"><span class="legend">Forward</span></span></button>
-          <button class="key key-md" type="button" data-mouse="Back" aria-pressed="false"><span class="cap"><span class="legend">Back</span></span></button>
-          <button class="key key-md" type="button" data-mouse="Middle" aria-pressed="false"><span class="cap"><span class="legend">Middle</span></span></button>
+      <div class="stage" data-stage>
+        <button class="hold" type="button" aria-label="Open the wheel. Arrow keys choose, Enter picks, Escape closes.">
+          <svg aria-hidden="true"><use href="#mark"/></svg>
+          <span>Hold here</span>
+        </button>
+        <div class="wheel" aria-hidden="true">
+          <img data-src="assets/day/try/idle.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/0.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/1.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/2.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/3.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/4.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/5.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/6.webp" width="800" height="800" alt="">
+          <img data-src="assets/day/try/7.webp" width="800" height="800" alt="">
         </div>
-        <div class="board-row" role="group" aria-label="Keyboard modifiers">
-          <button class="key key-md" type="button" data-mod="Ctrl" aria-pressed="false"><span class="cap"><span class="legend">Ctrl</span></span></button>
-          <button class="key key-md" type="button" data-mod="Alt" aria-pressed="false"><span class="cap"><span class="legend">Alt</span></span></button>
-          <button class="key key-md" type="button" data-mod="Shift" aria-pressed="false"><span class="cap"><span class="legend">Shift</span></span></button>
-          <button class="key key-md" type="button" data-mod="Win" aria-pressed="false"><span class="cap"><span class="legend">Win</span></span></button>
+        <p class="say" aria-live="polite"></p>
+      </div>
+      <p class="stage-note">Made from real pictures of Gola. The app shows your own apps.</p>
+    </div>
+  </section>
+
+  <section id="reach" aria-labelledby="reach-h">
+    <div class="shell">
+      <div class="head"><h2 id="reach-h">What is on the wheel</h2></div>
+      <div class="tiles">
+        <article class="tile" id="f-switch">
+          <img src="assets/day/switch-windows.webp" width="1200" height="900" loading="lazy" alt="The wheel with File Explorer chosen and its four open windows fanned out around it">
+          <div>
+            <h3>Jump to any open window</h3>
+            <p>Point at an app and its windows fan out. A <span class="dot" aria-hidden="true"></span>green dot shows what is running.</p>
+          </div>
+        </article>
+        <article class="tile" id="f-music">
+          <img src="assets/day/music.webp" width="1200" height="900" loading="lazy" alt="The middle of the wheel showing the song that is playing, with pause and skip buttons and a volume ring">
+          <div>
+            <h3>Control your music</h3>
+            <p>Play, skip and change the volume, in Spotify or a browser.</p>
+          </div>
+        </article>
+        <article class="tile" id="f-tools">
+          <img src="assets/day/tools.webp" width="1200" height="900" loading="lazy" alt="The Tools section fanned out: settings, caffeine, timer, clipboard, quick note and screenshot">
+          <div>
+            <h3>Small tools, one move away</h3>
+            <p>Timer, notes, clipboard, screenshots and more. Dictation types into any app, and no audio leaves your PC.</p>
+          </div>
+        </article>
+        <article class="tile" id="f-system">
+          <img src="assets/day/system.webp" width="1200" height="900" loading="lazy" alt="The System section in the orange Horizon theme: settings, lock, power, display, sound, Bluetooth and Wi-Fi">
+          <div>
+            <h3>PC controls and phone files</h3>
+            <p>Wi-Fi, Bluetooth, sound and power are on the wheel. Files from your phone arrive through your own Telegram bot.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-h">
+    <div class="shell themes-in">
+      <div class="look"><img data-look src="assets/day/themes/liquid.webp" width="960" height="960" loading="lazy" alt="Gola's wheel in the Liquid theme"></div>
+      <div class="side">
+        <div class="head">
+          <h2 id="themes-h">Nine themes</h2>
+          <p class="sub">Pick one to see it. All nine are in the free trial.</p>
+        </div>
+        <div class="picks" role="group" aria-label="Themes">
+            <button class="pick" type="button" data-theme="liquid" aria-pressed="true"><img src="assets/day/themes/liquid-s.webp" width="132" height="132" loading="lazy" alt="">Liquid</button>
+            <button class="pick" type="button" data-theme="horizon" aria-pressed="false"><img src="assets/day/themes/horizon-s.webp" width="132" height="132" loading="lazy" alt="">Horizon</button>
+            <button class="pick" type="button" data-theme="graphite" aria-pressed="false"><img src="assets/day/themes/graphite-s.webp" width="132" height="132" loading="lazy" alt="">Graphite</button>
+            <button class="pick" type="button" data-theme="halo" aria-pressed="false"><img src="assets/day/themes/halo-s.webp" width="132" height="132" loading="lazy" alt="">Halo</button>
+            <button class="pick" type="button" data-theme="orbs" aria-pressed="false"><img src="assets/day/themes/orbs-s.webp" width="132" height="132" loading="lazy" alt="">Orbs</button>
+            <button class="pick" type="button" data-theme="fluent" aria-pressed="false"><img src="assets/day/themes/fluent-s.webp" width="132" height="132" loading="lazy" alt="">Fluent</button>
+            <button class="pick" type="button" data-theme="filament" aria-pressed="false"><img src="assets/day/themes/filament-s.webp" width="132" height="132" loading="lazy" alt="">Filament</button>
+            <button class="pick" type="button" data-theme="porcelain" aria-pressed="false"><img src="assets/day/themes/porcelain-s.webp" width="132" height="132" loading="lazy" alt="">Porcelain</button>
+            <button class="pick" type="button" data-theme="pebble" aria-pressed="false"><img src="assets/day/themes/pebble-s.webp" width="132" height="132" loading="lazy" alt="">Pebble</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="field-mod" id="themes" aria-labelledby="themes-h">
-    <div class="shell">
-      <div class="split-head">
-        <h2 id="themes-h">Eight themes, Liquid by default.</h2>
-        <p class="lede">All eight are in the free trial.</p>
+  <section class="plain" aria-label="Privacy and questions">
+    <div class="shell plain-in">
+      <div id="privacy">
+        <h2>No account, no telemetry, no servers.</h2>
+        <details class="fold">
+          <summary>What each permission is for</summary>
+          <dl>
+            <div><dt>Keyboard</dt><dd>Only to spot your shortcut. Never recorded or sent.</dd></div>
+            <div><dt>Screen</dt><dd>Only to draw the wheel and window previews. Stays on your PC.</dd></div>
+            <div><dt>Microphone</dt><dd>Only while you dictate. Never uploaded.</dd></div>
+            <div><dt>Clipboard</dt><dd>For clipboard history. Never uploaded.</dd></div>
+            <div><dt>Network</dt><dd>Speech models, downloaded once. Telegram, if you set it up.</dd></div>
+          </dl>
+        </details>
+        <p class="note"><a href="https://gist.github.com/gsl0001/0c2ba872f82c192507a5e0ded852b368" target="_blank" rel="noopener">Read the privacy policy</a></p>
       </div>
-      <ul class="colorways">
-        <li class="is-default"><img src="assets/v107/themes/liquid.webp" width="400" height="400" loading="lazy" alt=""><span>Liquid</span></li>
-        <li><img src="assets/v107/themes/graphite.webp" width="400" height="400" loading="lazy" alt=""><span>Graphite</span></li>
-        <li><img src="assets/v107/themes/halo.webp" width="400" height="400" loading="lazy" alt=""><span>Halo</span></li>
-        <li><img src="assets/v107/themes/orbs.webp" width="400" height="400" loading="lazy" alt=""><span>Orbs</span></li>
-        <li><img src="assets/v107/themes/fluent.webp" width="400" height="400" loading="lazy" alt=""><span>Fluent</span></li>
-        <li><img src="assets/v107/themes/filament.webp" width="400" height="400" loading="lazy" alt=""><span>Filament</span></li>
-        <li><img src="assets/v107/themes/porcelain.webp" width="400" height="400" loading="lazy" alt=""><span>Porcelain</span></li>
-        <li><img src="assets/v107/themes/pebble.webp" width="400" height="400" loading="lazy" alt=""><span>Pebble</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="field-alpha" id="privacy" aria-labelledby="privacy-h">
-    <div class="shell">
-      <h2 id="privacy-h">What it touches, and why.</h2>
-      <p class="lede">No account, no telemetry, no servers.</p>
-      <details class="why" open>
-      <summary>What each permission is for</summary>
-      <dl class="legend-sheet">
-        <div><dt>Keyboard</dt><dd>Only to spot your shortcut. Never recorded or sent.</dd></div>
-        <div><dt>Screen</dt><dd>Only to draw the wheel and window previews. Stays on your PC.</dd></div>
-        <div><dt>Microphone</dt><dd>Only while you dictate. Never uploaded.</dd></div>
-        <div><dt>Clipboard</dt><dd>For clipboard history. Never uploaded.</dd></div>
-        <div><dt>Network</dt><dd>Speech models, downloaded once. Telegram, if you set it up.</dd></div>
-      </dl>
-      </details>
-      <p class="fine">Every permission is explained in the <a href="https://gist.github.com/gsl0001/0c2ba872f82c192507a5e0ded852b368" target="_blank" rel="noopener">privacy policy</a>.</p>
-    </div>
-  </section>
-
-  <section class="field-mod" id="faq" aria-labelledby="faq-h">
-    <div class="shell faq">
-      <h2 id="faq-h">Questions</h2>
-      <div>
-        <details class="pc-only">
-          <summary>What does it cost?</summary>
-          <p>Nothing for 7 days. Then US$6.99 once, with no subscription.</p>
-        </details>
-        <details class="pc-only">
-          <summary>Why did my antivirus flag it?</summary>
-          <p>Gola watches for your shortcut, draws window previews and opens apps. Antivirus tools can find that mix suspicious. The Store version is signed by Microsoft.</p>
-        </details>
-        <details>
-          <summary>Can I open it with the mouse or a trackpad?</summary>
-          <p>Yes. Pick Back, Forward or Middle in Settings. That button then opens Gola instead of its usual job. On a trackpad, set a three-finger tap to middle-click in Windows, then choose Middle.</p>
-        </details>
-        <details class="pc-only">
-          <summary>Holding Ctrl+Alt does nothing</summary>
-          <p>Some keyboards use Ctrl+Alt as AltGr. Change the shortcut in Settings → Keymap, for example to <kbd>Ctrl</kbd>+<kbd>Shift</kbd>.</p>
-        </details>
-        <details class="pc-only">
-          <summary>Where is my data kept?</summary>
-          <p>Settings live in <code>%APPDATA%\Gola\</code>. Screenshots, notes and Shelf files live in <code>%USERPROFILE%\Gola\</code>. Nothing is uploaded.</p>
-        </details>
+      <div id="faq">
+        <h2>Questions</h2>
+          <details class="fold">
+            <summary>Can I open it with the mouse or a trackpad?</summary>
+            <p>Yes. Pick Back, Forward or Middle in Settings. That button then opens Gola instead of its usual job. On a trackpad, set a three-finger tap to middle-click in Windows, then choose Middle.</p>
+          </details>
+          <details class="fold pc-only">
+            <summary>Holding Ctrl+Alt does nothing</summary>
+            <p>Some keyboards use Ctrl+Alt as AltGr. Change the shortcut in Settings, under Keymap, for example to Ctrl+Shift.</p>
+          </details>
+          <details class="fold pc-only">
+            <summary>Why did my antivirus flag it?</summary>
+            <p>Gola watches for your shortcut, draws window previews and opens apps. Antivirus tools can find that mix suspicious. The Store version is signed by Microsoft.</p>
+          </details>
+          <details class="fold pc-only">
+            <summary>Where is my data kept?</summary>
+            <p>Settings live in <code>%APPDATA%&#92;Gola</code>. Screenshots, notes and Shelf files live in <code>%USERPROFILE%&#92;Gola</code>. Nothing is uploaded.</p>
+          </details>
       </div>
     </div>
   </section>
 
-  <section class="field-alpha final" aria-labelledby="final-h">
-    <div class="shell final-in">
-      <svg width="72" height="72" aria-hidden="true"><use href="#mark"/></svg>
-      <h2 id="final-h">Stop landing in the <i>wrong window.</i></h2>
-      <a class="key key-enter key-lg pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-get" data-goatcounter-click="store-get">
-        <span class="cap">Try Gola free on the Microsoft Store <svg width="22" height="22" aria-hidden="true"><use href="#ret"/></svg></span>
-      </a>
-      <p class="price"><b>7 days free</b>, then US$6.99 once. No subscription.</p>
-      <div class="sendpc" data-sendpc>
+  <section class="final" aria-labelledby="final-h">
+    <div class="shell">
+      <div class="final-in">
+        <h2 id="final-h">Free for 7 days.</h2>
+        <p class="price">Then US$6.99 once. No subscription.</p>
+        <a class="btn btn-go btn-big pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-get" data-goatcounter-click="store-get">Get it on the Microsoft Store</a>
+        <img class="final-wheel pc-only" src="assets/day/try/idle.webp" width="800" height="800" loading="lazy" alt="">
+        <div class="sendpc" data-sendpc>
             <p>On the <a class="onstore" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-phone-final" data-goatcounter-click="store-phone-final">Microsoft Store</a>. Send yourself the link:</p>
             <div class="send2">
-              <a class="key key-md" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (final)"><span class="cap"><span class="legend">Email me the link</span></span></a>
-              <button class="key key-enter key-md" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (final)"><span class="cap">Send to my PC</span></button>
+              <a class="btn btn-plain" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (final)">Email me the link</a>
+              <button class="btn btn-go" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (final)">Send to my PC</button>
             </div>
-            <p class="fine" data-send-say aria-live="polite"></p>
+            <p class="note" data-send-say aria-live="polite"></p>
           </div>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="foot field-mod">
+<footer class="foot">
   <div class="shell foot-in">
-    <span class="brand brand-quiet"><svg width="20" height="20" aria-hidden="true"><use href="#mark"/></svg>Gola</span>
+    <span>Gola for Windows</span>
     <nav aria-label="Footer">
       <a href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-footer" data-goatcounter-click="store-footer">Microsoft Store</a>
       <a href="mac/" data-goatcounter-click="mac-footer">Also on Mac</a>
@@ -352,7 +258,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </div>
 </footer>
 
-<script src="keys.js?v=116" defer></script>
+<script src="keys.js?v=200" defer></script>
+<script src="try.js?v=2" defer></script>
 <script src="source.js?v=3" defer></script>
 <script data-goatcounter="https://gola.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -8,9 +8,13 @@ One static page. No generator and no build step:
 
 ```
 index.html    the page
-styles.css    the design system
-keys.js       the pressable keycaps: hero Ctrl+Alt, chord board, Hold/Flick/Release
-assets/       v109 (hero loop: 4K screen takes on the eclipse backdrop), v107 (Liquid stills, themes), favicon
+day.css       the styles of index.html
+styles.css    the styles of mac/ (the earlier dark design)
+try.js        the wheel you can hold on the page, and the theme picker
+keys.js       the feature list on phones, and the pause button of the looping picture
+source.js     Store links with the visitor's source, and the send-to-PC buttons
+assets/day/   pictures for index.html, all from Gola's own renders and recordings
+assets/       v107, v109 and v113 belong to earlier versions; v107 also holds og.jpg
 ```
 
 The only external request is the Google Fonts stylesheet for Archivo (variable width). It

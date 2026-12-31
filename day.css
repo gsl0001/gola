@@ -1,0 +1,266 @@
+/* Gola site, daylight version (index.html only; the Mac page still uses styles.css).
+   The page is quiet so the wheel can be the colour on it. Teal ink and the one orange come
+   from the picture in the hero. Orange means "this is the one": the main button, the step
+   being shown, the chosen theme. */
+
+:root {
+  --ground: #F1F5F6;
+  --card: #FFFFFF;
+  --ink: #0D2B33;
+  --dim: #47616A;
+  --line: #D3DFE2;
+  --sun: #FFA25E;
+  --sun-hi: #FFB37C;
+  --deep: #0E3A45;
+
+  --font: "Archivo", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --r-lg: 32px;
+  --r-md: 22px;
+  --gap: 24px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--sun); color: var(--ink); }
+
+.shell { max-width: 1248px; margin: 0 auto; padding-inline: var(--gap); }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; font-stretch: 108%; }
+h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+h2 { font-weight: 780; letter-spacing: -0.028em; line-height: 1.06; font-size: clamp(2.1rem, 4vw, 3.25rem); }
+h3 { font-weight: 740; letter-spacing: -0.018em; line-height: 1.15; font-size: clamp(1.35rem, 2vw, 1.65rem); }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+code, kbd { font: 600 0.92em var(--font); }
+code { overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #1E6FD9; outline-offset: 3px; border-radius: 10px; }
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 99; background: var(--ink); color: #fff; padding: 12px 18px; }
+.skip-link:focus { left: 0; }
+
+/* the head script sets .phone; every other browser gets the PC parts */
+html:not(.phone) .phone-only, html:not(.phone) .sendpc { display: none; }
+.phone .phone-only { display: revert; }
+.phone .pc-only { display: none !important; }
+
+section { padding-block: clamp(52px, 6vw, 88px); }
+.sub { color: var(--dim); max-width: 38em; }
+.head { display: grid; gap: 14px; margin-bottom: clamp(24px, 3vw, 40px); }
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border: 1.5px solid transparent; border-radius: 16px;
+  font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn-go { background: var(--sun); color: var(--ink); }
+.btn-go:hover { background: var(--sun-hi); }
+.btn-plain { background: var(--card); border-color: #B7C8CD; color: var(--ink); }
+.btn-plain:hover { border-color: var(--ink); }
+.btn-big { min-height: 62px; padding: 0 34px; font-size: 1.2rem; border-radius: 20px; }
+
+/* ── Top bar ───────────────────────────────────────────────────────── */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--ground); }
+.topbar-in { display: flex; align-items: center; gap: 30px; height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.03em; text-decoration: none; }
+.topnav { display: flex; gap: 8px; margin-left: auto; }
+.topnav a { padding: 10px 12px; color: var(--dim); text-decoration: none; font-weight: 550; }
+.topnav a:hover { color: var(--ink); }
+
+/* ── Hero ──────────────────────────────────────────────────────────── */
+.hero { padding-block: clamp(20px, 2.6vw, 40px) clamp(48px, 6vw, 88px); }
+.hero h1 { font-size: min(4.55vw, 3.72rem); white-space: nowrap; }
+.nb { white-space: nowrap; }
+.ptr { width: 0.5em; height: 0.62em; margin-left: 0.12em; vertical-align: -0.12em; fill: #fff; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transform: rotate(-6deg); }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: clamp(22px, 2.4vw, 34px) clamp(32px, 4.5vw, 64px); align-items: center; }
+.hero h1 { grid-column: 1 / -1; }
+.hero-copy { display: grid; gap: 26px; }
+.lede { font-size: 1.3rem; line-height: 1.45; }
+.buy { display: grid; gap: 14px; justify-items: start; }
+.price { color: var(--dim); }
+.price b { color: var(--ink); font-weight: 700; }
+
+.loop { position: relative; background: var(--card); border-radius: var(--r-lg); overflow: hidden; }
+.loop img { width: 100%; }
+.loop-btn { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(13, 43, 51, 0.86); color: #fff; cursor: pointer; }
+.loop-btn svg { display: block; width: 18px; height: 18px; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.loop-btn .i-play, .loop-btn.is-paused .i-pause { display: none; }
+.loop-btn.is-paused .i-play { display: inline; fill: currentColor; stroke-width: 1.5; }
+
+/* phones: send the Store link to the PC */
+.sendpc { display: grid; gap: 12px; color: var(--dim); }
+.send2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.send2 .btn { min-height: 56px; padding-inline: 6px; }
+.onstore { display: inline-block; padding-block: 11px; margin-block: -11px; color: var(--ink); font-weight: 650; }
+.note:empty { display: none; }
+.note { font-size: 0.97rem; overflow-wrap: anywhere; }
+
+/* the feature list opens with three rows */
+.flist { background: var(--card); border-radius: var(--r-md); padding-inline: 18px; }
+.flist ul { list-style: none; margin: 0; padding: 0; }
+.flist li { border-bottom: 1px solid var(--line); }
+.flist a, .flist-more { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; text-decoration: none; }
+.flist-more { appearance: none; padding: 0; border: 0; background: none; font-weight: 700; cursor: pointer; }
+.flist a::after, .flist-more::after, .fold summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline: 12px 4px; border: solid var(--dim); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.flist-more::after, .fold summary::after { margin-top: -5px; transform: rotate(135deg); }
+.is-open .flist-more::after, .fold[open] summary::after { margin-top: 5px; transform: rotate(-45deg); }
+.flist:not(.is-open) li:nth-child(n+4) { display: none; }
+
+/* ── The wheel you can hold ────────────────────────────────────────── */
+.try { padding-top: clamp(24px, 3vw, 40px); }
+.stage {
+  position: relative; height: 580px; overflow: hidden; isolation: isolate;
+  border-radius: var(--r-lg); background: var(--deep) url(assets/day/try/wall.webp) center / cover;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+html:not(.phone) .stage { cursor: default; }
+.hold {
+  position: absolute; left: 50%; top: calc(50% + 24px); width: 148px; height: 148px; margin: -74px 0 0 -74px; padding: 0;
+  display: grid; place-content: center; justify-items: center; gap: 8px;
+  border: 0; border-radius: 50%; background: #fff; color: var(--ink);
+  font-weight: 720; font-size: 1.12rem; line-height: 1.15; cursor: pointer; touch-action: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.hold:focus-visible { border-radius: 50%; outline-color: #fff; outline-offset: 5px; }
+.hold svg { width: 34px; height: 34px; }
+.stage.is-live .hold { opacity: 0; }
+.wheel {
+  position: absolute; left: 0; top: 0; width: 424px; height: 424px; margin: -212px 0 0 -212px; pointer-events: none;
+  opacity: 0; scale: 0.9; transition: opacity 90ms linear, scale 160ms var(--ease);
+}
+.stage.is-live .wheel { opacity: 1; scale: 1; }
+.wheel img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.wheel img.on { visibility: visible; }
+.say {
+  position: absolute; z-index: 2; top: 18px; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 28px);
+  padding: 10px 18px; border-radius: 16px; background: #fff; color: var(--ink); font-weight: 620; line-height: 1.3; text-align: center; pointer-events: none;
+}
+.say:empty { display: none; }
+.stage-note { margin-top: 14px; color: var(--dim); font-size: 0.97rem; }
+
+/* ── Features ──────────────────────────────────────────────────────── */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.tile { overflow: hidden; border-radius: var(--r-lg); background: var(--card); }
+.tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.tile div { display: grid; gap: 8px; padding: 26px 30px 32px; }
+.tile p { color: var(--dim); max-width: 34em; }
+.dot { display: inline-block; width: 9px; height: 9px; margin: 0 5px 0 1px; border-radius: 50%; background: #23A56B; vertical-align: 0.06em; }
+
+/* ── Themes ────────────────────────────────────────────────────────── */
+.themes-in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.look { border-radius: var(--r-lg); overflow: hidden; background: var(--deep); }
+.look img { width: 100%; aspect-ratio: 1; }
+.themes-in .head { margin-bottom: 26px; }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pick {
+  display: grid; justify-items: center; gap: 8px; padding: 12px 4px 10px; border: 2px solid transparent; border-radius: 20px;
+  background: var(--card); font-weight: 620; font-size: 0.97rem; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms var(--ease);
+}
+.pick img { width: 66px; height: 66px; border-radius: 50%; }
+.pick:hover { border-color: #B7C8CD; }
+.pick[aria-pressed="true"] { border-color: var(--ink); }
+
+/* ── Privacy and questions ─────────────────────────────────────────── */
+.plain-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 5vw, 72px); align-items: start; }
+.plain-in > div > h2 { font-size: clamp(1.75rem, 2.8vw, 2.3rem); margin-bottom: 18px; }
+.fold { border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding-block: 12px; font-weight: 650; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold p { padding: 0 24px 20px 0; color: var(--dim); }
+.fold dl { margin: 0; padding-bottom: 18px; display: grid; gap: 12px; }
+.fold dt { font-weight: 650; }
+.fold dd { margin: 0; color: var(--dim); }
+.plain-in .note { margin-top: 16px; color: var(--dim); }
+.plain-in .note a { display: inline-block; padding-block: 11px; margin-block: -11px; color: var(--ink); }
+
+/* ── Price ─────────────────────────────────────────────────────────── */
+.final { padding-bottom: clamp(32px, 4vw, 56px); }
+.final-in { position: relative; overflow: hidden; display: grid; gap: 22px; justify-items: start; padding: clamp(40px, 6vw, 84px); border-radius: var(--r-lg); background: var(--deep); color: #fff; }
+.final h2 { font-size: clamp(2.3rem, 5.2vw, 4.3rem); }
+.final .price, .final .sendpc { color: #C4D6DB; }
+.final .price { font-size: 1.2rem; }
+.final .onstore { color: #fff; }
+.final .btn-plain { background: transparent; border-color: #7C9BA4; color: #fff; }
+.final .btn-plain:hover { border-color: #fff; }
+.final-wheel { position: absolute; right: -90px; top: 50%; width: 600px; height: 600px; max-width: none; translate: 0 -50%; }
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+.foot { padding-block: 12px 36px; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; color: var(--dim); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot nav a:hover { color: var(--ink); }
+
+/* ── Narrow PC windows ─────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .hero h1 { font-size: clamp(2.1rem, 7.4vw, 4rem); white-space: normal; }
+  .hero-in, .themes-in, .plain-in { grid-template-columns: minmax(0, 1fr); }
+  .final-wheel { display: none; }
+}
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .topnav { display: none; }
+  .topbar .btn { margin-left: auto; }
+  .stage { height: 480px; }
+}
+
+/* ── Phones and tablets: one column ────────────────────────────────── */
+.phone { scroll-padding-top: 76px; }
+.phone .shell { max-width: 640px; }
+.phone .topbar-in { height: 64px; }
+.phone .topbar .btn { margin-left: auto; min-height: 44px; padding-inline: 16px; font-size: 1rem; border-radius: 14px; }
+.phone .topnav { display: none; }
+.phone a.phone-only { display: inline-flex; }
+.phone section { padding-block: 36px; }
+.phone .hero { padding-block: 10px 28px; }
+.phone .hero-in, .phone .themes-in, .phone .plain-in, .phone .tiles { grid-template-columns: minmax(0, 1fr); }
+.phone .hero-in { gap: 16px; }
+.phone .hero h1 { font-size: clamp(2.15rem, 10.6vw, 3.7rem); white-space: normal; text-wrap: pretty; }
+.phone .what { margin-top: -6px; color: var(--dim); }
+.phone .hero-copy { gap: 24px; }
+.phone .buy { gap: 8px; justify-items: stretch; }
+.phone h2 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); }
+.phone .head { gap: 8px; margin-bottom: 18px; }
+.phone .loop, .phone .stage, .phone .tile, .phone .look, .phone .final-in { border-radius: 24px; }
+.phone .stage { height: 440px; background-image: url(assets/day/try/wall-phone.webp); }
+.phone .wheel { --w: min(424px, 100vw - 14px); width: var(--w); height: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); }
+.phone .say { top: 12px; }
+.phone .tiles { gap: 18px; }
+.phone .tile div { padding: 18px 20px 22px; gap: 6px; }
+.phone .themes-in { gap: 18px; }
+.phone .themes-in .head { display: contents; }
+.phone .themes-in .side { display: contents; }
+.phone .themes-in h2 { order: -2; }
+.phone .themes-in .sub { order: -1; margin-top: -10px; }
+.phone .picks { gap: 8px; }
+.phone .plain-in { gap: 40px; }
+.phone .plain-in > div > h2 { font-size: clamp(1.6rem, 7vw, 2rem); }
+.phone .final-in { padding: 30px 18px 22px; gap: 12px; }
+.phone .price, .phone .final .price, .phone .sendpc > p { font-size: 0.97rem; }
+.phone .send2 .btn { padding-inline: 2px; font-size: 1rem; }
+.phone .final .sendpc { width: 100%; margin-top: 4px; }
+.phone .foot nav { gap: 0 22px; }
+@media (min-width: 600px) { .phone .hero h1 { text-wrap: balance; } }
+@media (max-width: 480px) {
+  :root { --gap: 16px; }
+}
+@media (max-width: 345px) {
+  .phone .send2 .btn { font-size: 0.94rem; letter-spacing: -0.01em; }
+  .flist { padding-inline: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .wheel, .pick { transition: none; }
+  .btn:active { transform: none; }
+  .wheel { scale: 1; }
+}
