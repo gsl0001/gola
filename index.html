@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@1&display=swap">
-  <link rel="stylesheet" href="styles.css?v=207">
+  <link rel="stylesheet" href="styles.css?v=209">
   <!-- before the first paint, so a phone never flashes the PC layout -->
   <script>if (/Android|iPhone|iPod|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('phone');</script>
 
@@ -59,7 +59,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <a href="#chord">Triggers</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="key key-enter key-sm phone-only" href="#send" data-goatcounter-click="phone-top"><span class="cap">Get it on my PC</span></a>
+    <a class="key key-enter key-sm phone-only" href="#send" data-goatcounter-click="phone-top"><span class="cap">Send to my PC</span></a>
     <a class="key key-enter key-sm pc-only" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-top" data-goatcounter-click="store-top"><span class="cap">Try it free</span></a>
   </div>
 </header>
@@ -69,6 +69,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <section class="hero field-mod" id="top">
     <div class="shell hero-in">
       <h1>Your whole desktop,<br class="br-wide"> <i>under your <span class="nb">cursor.<svg class="ptr" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v21l5-4.7 3.3 7.6 4-1.7-3.3-7.5H19z"/></svg></span></i></h1>
+      <p class="what phone-only">A wheel of your apps, for Windows.</p>
       <div class="hero-copy">
         <p class="lede pc-only">
           Hold the button on the side of your mouse, or Ctrl+Alt. Point at an app, let go on the
@@ -106,10 +107,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <ul id="flist" aria-label="Features">
             <li><a href="#f-switch">Jump to any open window</a></li>
             <li><a href="#f-music">Control your music</a></li>
-            <li><a href="#f-dictate">Dictate into any app</a></li>
-            <li><a href="#f-tools">Timer, notes, clipboard and more</a></li>
-            <li><a href="#f-system">Wi-Fi, Bluetooth, sound and power</a></li>
-            <li><a href="#f-system">Files from your phone</a></li>
+            <li><a href="#f-tools">Dictate into any app</a></li>
+            <li><a href="#f-system">Wi-Fi, sound, power, phone files</a></li>
             <li><a href="#themes">Eight themes</a></li>
             <li><a href="#privacy">No account, no telemetry</a></li>
           </ul>
@@ -122,10 +121,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           </a>
           <p class="price"><b>7 days free</b>, then US$6.99 once. No subscription.</p>
           <div class="sendpc" data-sendpc id="send">
-            <p>On the <a class="onstore" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-phone-hero" data-goatcounter-click="store-phone-hero">Microsoft Store</a>, for Windows PCs</p>
+            <p>On the <a class="onstore" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-phone-hero" data-goatcounter-click="store-phone-hero">Microsoft Store</a>. Send yourself the link:</p>
             <div class="send2">
-              <a class="key key-md" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (hero)"><span class="cap"><span class="legend">Email to me</span></span></a>
-              <button class="key key-enter key-md" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (hero)"><span class="cap">Send to PC</span></button>
+              <a class="key key-md" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (hero)"><span class="cap"><span class="legend">Email me the link</span></span></a>
+              <button class="key key-enter key-md" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (hero)"><span class="cap">Send to my PC</span></button>
             </div>
             <p class="fine" data-send-say aria-live="polite"></p>
             <p class="fine onmac">On a Mac? <a href="mac/" data-goatcounter-click="phone-mac-hero">Get Gola for Mac</a></p>
@@ -133,20 +132,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         </div>
       </div>
 
-      <figure class="case">
+      <figure class="case" data-loop="assets/v113/switch.webp" data-still="assets/v113/switch-still.webp">
         <picture>
-          <source media="(prefers-reduced-motion: reduce) and (min-width: 861px)" srcset="assets/v113/hold-flick-release-wide-still.webp" width="900" height="722">
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/v113/hold-flick-release-still.webp">
-          <source media="(min-width: 861px)" srcset="assets/v113/hold-flick-release-wide.webp" width="900" height="722">
-          <img src="assets/v113/hold-flick-release.webp" width="900" height="989" fetchpriority="high"
-               alt="Hold the mouse's side button and the wheel opens under the pointer. Flick to VS Code. Release, and VS Code opens.">
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/v113/switch-still.webp">
+          <img src="assets/v113/switch.webp" width="900" height="730" fetchpriority="high"
+               alt="Hold the mouse's side button and the wheel opens over a budget sheet. Flick to the browser and its two open windows fan out. Release on Lisbon, and that window comes to the front.">
         </picture>
-        <figcaption>Real recording. Pointer enlarged, waits trimmed.</figcaption>
+        <button class="loop-btn" type="button" aria-label="Pause the animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+        <figcaption>Gola in its Liquid theme, over example windows.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="field-alpha" id="how" aria-labelledby="how-h">
+  <section class="field-alpha pc-only" id="how" aria-labelledby="how-h">
     <div class="shell">
       <h2 id="how-h">Held, <i>not clicked.</i></h2>
       <ol class="stroke" data-stroke>
@@ -174,8 +172,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <h2>It switches. It doesn't relaunch.</h2>
           <p>Gola takes you back to the window you already have open. A <span class="dot" aria-hidden="true"></span>green dot shows what is running.</p>
         </div>
-        <img class="shot" src="assets/v107/fan.webp" width="1200" height="900" loading="lazy"
+        <picture>
+          <source media="(max-width: 860px)" srcset="assets/v113/fan-phone.webp" width="800" height="812">
+          <img class="shot" src="assets/v107/fan.webp" width="1200" height="900" loading="lazy"
              alt="The Liquid wheel with File Explorer's open window fanned out beside a New window button">
+        </picture>
       </article>
 
       <article class="feat feat-flip" id="f-music">
@@ -183,15 +184,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <h2>Your music, in the middle.</h2>
           <p>Play, skip and change the volume for whatever is playing, in Spotify or a browser.</p>
         </div>
-        <img class="shot" src="assets/v107/media.webp" width="1200" height="900" loading="lazy"
+        <picture>
+          <source media="(max-width: 860px)" srcset="assets/v113/media-phone.webp" width="800" height="782">
+          <img class="shot" src="assets/v107/media.webp" width="1200" height="900" loading="lazy"
              alt="The wheel's centre showing the playing track with play controls and a volume ring">
+        </picture>
       </article>
 
       <article class="feat" id="f-tools">
         <div class="feat-copy">
           <h2>Small tools, one move away.</h2>
-          <p>They open over what you are doing. Esc closes them.</p>
-          <ul class="novelties" aria-label="Built-in tools">
+          <p class="pc-only">They open over what you are doing. Esc closes them.</p>
+          <p class="phone-only">Timer, notes, clipboard, screenshot and more.</p>
+          <ul class="novelties pc-only" aria-label="Built-in tools">
             <li><span class="key key-sm"><span class="cap">Timer</span></span></li>
             <li><span class="key key-sm"><span class="cap">Calculator</span></span></li>
             <li><span class="key key-sm"><span class="cap">Clipboard</span></span></li>
@@ -204,19 +209,25 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <li><span class="key key-sm"><span class="cap">App search</span></span></li>
             <li><span class="key key-sm key-lit"><span class="cap">Dictate</span></span></li>
           </ul>
-          <p class="fine" id="f-dictate">Dictation types into any app. No audio leaves your PC.</p>
+          <p class="fine">Dictation types into any app. No audio leaves your PC.</p>
         </div>
-        <img class="shot" src="assets/v107/tools.webp" width="1200" height="900" loading="lazy"
+        <picture>
+          <source media="(max-width: 860px)" srcset="assets/v113/tools-phone.webp" width="800" height="624">
+          <img class="shot" src="assets/v107/tools.webp" width="1200" height="900" loading="lazy"
              alt="Gola's timer, calculator, app search, clipboard history, magnifier and dictation popovers floating over the desktop">
+        </picture>
       </article>
 
       <article class="feat feat-flip" id="f-system">
         <div class="feat-copy">
           <h2>PC controls and phone files.</h2>
-          <p>Wi-Fi, Bluetooth, sound and power are on the wheel too. Send a file from your phone through your own Telegram bot and it lands on your PC in seconds.</p>
+          <p>Wi-Fi, Bluetooth, sound and power are on the wheel too. Send a file from your phone through your own Telegram bot and it lands on your PC.</p>
         </div>
-        <img class="shot" src="assets/v107/system.webp" width="1200" height="900" loading="lazy"
+        <picture>
+          <source media="(max-width: 860px)" srcset="assets/v113/system-phone.webp" width="800" height="848">
+          <img class="shot" src="assets/v107/system.webp" width="1200" height="900" loading="lazy"
              alt="The System section fanned out: settings, lock, power, display, sound, Bluetooth and Wi-Fi">
+        </picture>
       </article>
 
     </div>
@@ -248,7 +259,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <section class="field-mod" id="themes" aria-labelledby="themes-h">
     <div class="shell">
       <div class="split-head">
-        <h2 id="themes-h">Eight themes. <i>Liquid by default.</i></h2>
+        <h2 id="themes-h">Eight themes, Liquid by default.</h2>
         <p class="lede">All eight are in the free trial.</p>
       </div>
       <ul class="colorways">
@@ -268,6 +279,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <div class="shell">
       <h2 id="privacy-h">What it touches, and why.</h2>
       <p class="lede">No account, no telemetry, no servers.</p>
+      <details class="why" open>
+      <summary>What each permission is for</summary>
       <dl class="legend-sheet">
         <div><dt>Keyboard</dt><dd>Only to spot your shortcut. Never recorded or sent.</dd></div>
         <div><dt>Screen</dt><dd>Only to draw the wheel and window previews. Stays on your PC.</dd></div>
@@ -275,6 +288,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <div><dt>Clipboard</dt><dd>For clipboard history. Never uploaded.</dd></div>
         <div><dt>Network</dt><dd>Speech models, downloaded once. Telegram, if you set it up.</dd></div>
       </dl>
+      </details>
       <p class="fine">Every permission is explained in the <a href="https://gist.github.com/gsl0001/0c2ba872f82c192507a5e0ded852b368" target="_blank" rel="noopener">privacy policy</a>.</p>
     </div>
   </section>
@@ -283,7 +297,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <div class="shell faq">
       <h2 id="faq-h">Questions</h2>
       <div>
-        <details>
+        <details class="pc-only">
           <summary>What does it cost?</summary>
           <p>Nothing for 7 days. Then US$6.99 once, with no subscription.</p>
         </details>
@@ -295,11 +309,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <summary>Can I open it with the mouse or a trackpad?</summary>
           <p>Yes. Pick Back, Forward or Middle in Settings. That button then opens Gola instead of its usual job. On a trackpad, set a three-finger tap to middle-click in Windows, then choose Middle.</p>
         </details>
-        <details>
+        <details class="pc-only">
           <summary>Holding Ctrl+Alt does nothing</summary>
           <p>Some keyboards use Ctrl+Alt as AltGr. Change the shortcut in Settings → Keymap, for example to <kbd>Ctrl</kbd>+<kbd>Shift</kbd>.</p>
         </details>
-        <details>
+        <details class="pc-only">
           <summary>Where is my data kept?</summary>
           <p>Settings live in <code>%APPDATA%\Gola\</code>. Screenshots, notes and Shelf files live in <code>%USERPROFILE%\Gola\</code>. Nothing is uploaded.</p>
         </details>
@@ -316,10 +330,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </a>
       <p class="price"><b>7 days free</b>, then US$6.99 once. No subscription.</p>
       <div class="sendpc" data-sendpc>
-            <p>On the <a class="onstore" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-phone-final" data-goatcounter-click="store-phone-final">Microsoft Store</a>, for Windows PCs</p>
+            <p>On the <a class="onstore" href="https://apps.microsoft.com/detail/9NGHFH4J7JMD?cid=site-phone-final" data-goatcounter-click="store-phone-final">Microsoft Store</a>. Send yourself the link:</p>
             <div class="send2">
-              <a class="key key-md" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (final)"><span class="cap"><span class="legend">Email to me</span></span></a>
-              <button class="key key-enter key-md" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (final)"><span class="cap">Send to PC</span></button>
+              <a class="key key-md" href="mailto:" data-send="email" data-goatcounter-click="send-email" data-goatcounter-title="Email it to me (final)"><span class="cap"><span class="legend">Email me the link</span></span></a>
+              <button class="key key-enter key-md" type="button" data-send="share" data-goatcounter-click="send-share" data-goatcounter-title="Send it to my PC (final)"><span class="cap">Send to my PC</span></button>
             </div>
             <p class="fine" data-send-say aria-live="polite"></p>
             <p class="fine onmac">On a Mac? <a href="mac/" data-goatcounter-click="phone-mac-final">Get Gola for Mac</a></p>
@@ -341,7 +355,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </div>
 </footer>
 
-<script src="keys.js?v=115" defer></script>
+<script src="keys.js?v=116" defer></script>
 <script src="source.js?v=3" defer></script>
 <script data-goatcounter="https://gola.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

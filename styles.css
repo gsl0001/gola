@@ -113,9 +113,7 @@ a.key:active, button.key:active, .key.is-down { transform: scale(0.97); }
 
 /* lit: chosen trigger, featured tool, the step being shown */
 .key[aria-pressed="true"], .key.key-lit {
-  background: linear-gradient(135deg, rgba(var(--pink), 0.55), rgba(var(--violet), 0.5) 55%, rgba(var(--sky), 0.55));
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #fff;
+  background: var(--blush); border-color: transparent; color: var(--pill-ink);
 }
 /* the Store pill: the only solid object on the page */
 .key.key-enter {
@@ -222,6 +220,11 @@ a.key.key-enter:hover { background: #fff; }
   backdrop-filter: blur(20px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 50px 90px -40px rgba(0, 0, 0, 0.8);
 }
+.case { position: relative; }
+.loop-btn { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; padding: 0; border: 0; background: radial-gradient(circle, rgba(18, 14, 34, 0.82) 15px, transparent 16px); color: #fff; cursor: pointer; }
+.loop-btn svg { width: 15px; height: 15px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.loop-btn .i-play, .loop-btn.is-paused .i-pause { display: none; }
+.loop-btn.is-paused .i-play { display: inline; fill: currentColor; stroke-width: 1.5; }
 .case img { display: block; border-radius: 20px; width: 100%; height: auto; background: #171129; }
 .case figcaption { padding: 12px 8px 14px; font-size: 0.86rem; color: var(--ink-dim); }
 
@@ -242,6 +245,7 @@ a.key.key-enter:hover { background: #fff; }
 .feat { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .feat + .feat { margin-top: clamp(80px, 10vw, 140px); }
 .feat-flip .feat-copy { order: 2; }
+@media (min-width: 861px) { .feat-flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
 .feat-copy { display: grid; gap: 20px; }
 .feat-copy > p { color: var(--ink-dim); max-width: 36em; }
 .feat-copy > p b { color: var(--ink); }
@@ -279,6 +283,7 @@ a.key.key-enter:hover { background: #fff; }
 
 /* ── Privacy ──────────────────────────────────────────────────────── */
 #privacy .shell { display: grid; gap: 22px; }
+.why summary { display: none; }
 .legend-sheet { margin: 26px 0 8px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .legend-sheet div {
   display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: 22px;
@@ -310,7 +315,7 @@ a.key.key-enter:hover { background: #fff; }
 .foot-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .brand-quiet { font-size: 1.05rem; color: var(--ink-dim); }
 .foot nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.94rem; }
-.foot a { color: var(--ink-dim); }
+.foot a { color: var(--ink-dim); padding-block: 10px; }
 .foot a:hover { color: var(--ink); }
 
 /* ── Responsive ───────────────────────────────────────────────────── */
@@ -336,7 +341,7 @@ a.key.key-enter:hover { background: #fff; }
 }
 /* Phones and tablets: one column. The picture, the list, the price, two buttons. */
 .phone .hero { padding-block: 26px 56px; }
-.phone .hero-in { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 600px; margin-inline: auto; }
+.phone .hero-in { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .phone .hero h1 { font-size: clamp(2.3rem, 11vw, 3.6rem); }
 .phone .hero .case { order: 1; padding: 6px; }
 .phone .hero .case img { border-radius: 16px; }
@@ -345,22 +350,44 @@ a.key.key-enter:hover { background: #fff; }
 .phone .hero .buy { gap: 6px; }
 .phone .send2 { margin-top: 6px; }
 .phone .onmac { text-align: center; }
-@media (max-width: 860px) {
-  .phone section:not(.hero) { padding-block: 56px; }
-  .phone .stroke { margin-top: 26px; gap: 12px; }
-  .phone .stroke li { grid-template-columns: 6.2rem 1fr; gap: 14px; padding: 16px; align-items: center; }
-  .phone .stroke .key-md .cap { font-size: 1rem; min-width: 0; padding: 0.6em 0.4em; }
-  .phone .stroke .key { width: 100%; }
-  .phone .feat { gap: 20px; }
-  .phone .feat + .feat { margin-top: 52px; }
-  .phone .feat-copy { gap: 12px; }
-  .phone .split-head { gap: 14px; }
-  /* themes swipe sideways instead of stacking four rows deep */
-  .phone .colorways { display: flex; margin: 26px -16px 0; padding-inline: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; }
-  .phone .colorways li { flex: 0 0 42%; scroll-snap-align: start; }
-  .phone .legend-sheet { grid-template-columns: 1fr; gap: 0; margin: 4px 0 0; }
-  .phone .legend-sheet div { padding: 14px 0; gap: 2px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0; background: none; }
-  .phone .faq { gap: 12px; }
+.phone section:not(.hero) { padding-block: 56px; }
+.phone .feat { gap: 20px; }
+.phone .feat + .feat { margin-top: 52px; }
+.phone .feat-copy { gap: 12px; }
+.phone .split-head { gap: 14px; }
+/* themes swipe sideways instead of stacking four rows deep */
+.phone .colorways { display: flex; margin: 26px calc(var(--pad) * -1) 0; padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none; }
+.phone .colorways li { flex: 0 0 42%; scroll-snap-align: start; }
+.phone .legend-sheet { grid-template-columns: 1fr; gap: 0; margin: 4px 0 0; }
+.phone .legend-sheet div { padding: 14px 0; gap: 2px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0; background: none; }
+.phone .faq { gap: 12px; }
+.phone .shell { --pad: 24px; max-width: 600px; }
+@media (max-width: 520px) { .phone .shell { --pad: 16px; } }
+.phone .feat, .phone .split-head, .phone .faq { grid-template-columns: minmax(0, 1fr); }
+.phone .feat-flip .feat-copy { order: 0; }
+.phone .topnav, .phone .br-wide { display: none; }
+.phone .topbar .key { margin-left: auto; }
+.phone .topbar .key .cap { min-height: 44px; }
+.phone h2 { font-size: clamp(2rem, 4vw, 2.4rem); }
+/* one text size for reading, one for notes */
+.phone main, .phone .lede, .phone .faq summary, .phone .flist-more, .phone .send2 .cap { font-size: 1.0625rem; }
+.phone .fine, .phone .price, .phone .legend-sheet dd, .phone .colorways li, .phone .foot nav, .phone .topbar .cap { font-size: 0.95rem; }
+.phone p, .phone .price { text-wrap: pretty; }
+.phone .what { color: var(--ink-dim); margin-top: -8px; }
+.phone .send2 .cap { padding-inline: 0.2em; }
+/* the case's shadow would dim the first row of the list */
+.phone .hero-copy { position: relative; z-index: 1; }
+.phone .loop-btn { top: 6px; right: 6px; }
+.phone .sendpc > p:first-child { font-size: 0.95rem; }
+.phone .why summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; font-weight: 650; list-style: none; border-block: 1px solid rgba(255, 255, 255, 0.12); }
+.phone .why summary::-webkit-details-marker { display: none; }
+.phone .why summary::after { content: ""; width: 7px; height: 7px; margin: -4px 4px 0 0; border: solid var(--blush); border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+.phone .why[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+/* round pools of light at a fixed size: stretched over a tall section they turn into stripes */
+.phone section::before {
+  background:
+    radial-gradient(300px 300px at 100% 120px, rgba(var(--pink), 0.16), transparent 72%),
+    radial-gradient(320px 320px at 0% calc(100% - 160px), rgba(var(--sky), 0.13), transparent 72%);
 }
 
 @media (prefers-reduced-motion: reduce) {

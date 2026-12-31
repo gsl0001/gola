@@ -94,3 +94,19 @@ if (flist) {
   };
   more.addEventListener('click', () => open(!flist.classList.contains('is-open')));
 }
+
+// The hero picture loops, so it can be paused (WCAG 2.2.2).
+const loop = document.querySelector('[data-loop]');
+if (loop && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const img = loop.querySelector('img');
+  const btn = loop.querySelector('.loop-btn');
+  btn.hidden = false;
+  btn.addEventListener('click', () => {
+    const paused = btn.classList.toggle('is-paused');
+    img.src = paused ? loop.dataset.still : loop.dataset.loop;
+    btn.setAttribute('aria-label', paused ? 'Play the animation' : 'Pause the animation');
+  });
+}
+
+// Phones start with the privacy reasons folded.
+if (document.documentElement.classList.contains('phone')) document.querySelector('.why').open = false;
